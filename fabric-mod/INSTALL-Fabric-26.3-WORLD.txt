@@ -1,6 +1,6 @@
 ABYSSAL RELICS — READY-TO-OPEN FABRIC WORLD (MINECRAFT JAVA 26.3)
 
-This download contains a generated survival world save and the Abyssal Relics mod. No terminal or in-game commands are needed.
+This download contains a generated Creative-mode world save and the Abyssal Relics mod. On your first join, the world automatically gives you all six relics, their cores, and the Abyssal Archon, plus an in-game field guide. No terminal or in-game commands are needed.
 
 BEFORE YOU START
 - Use a Minecraft Java 26.3 Fabric profile with Fabric Loader 0.20.1 or newer.
@@ -18,4 +18,4 @@ Windows: %appdata%\.minecraft
 macOS: ~/Library/Application Support/minecraft
 Linux: ~/.minecraft
 
-For a third-party launcher, use that profile's own game folder. Every player in a shared Fabric world needs the same mod and Fabric API. The world save is a normal survival save; the relics are supplied by the Fabric mod, not by the world folder alone.
+For a third-party launcher, use that profile's own game folder. Every player in a shared Fabric world needs the same mod and Fabric API. The world opens in Creative mode; its first-join welcome gives you the full relic set and shows a field guide. The world datapack handles the welcome/loadout, while the Fabric mod registers the custom relic items.

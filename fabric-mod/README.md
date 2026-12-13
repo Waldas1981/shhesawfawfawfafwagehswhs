@@ -1,6 +1,6 @@
 # Abyssal Relics — Fabric 26.3
 
-A client-and-server Fabric mod for Minecraft Java 26.3. This release also provides a generated survival world save in the **AbyssalRelics-Fabric-26.3-World.zip** asset. It works in single-player (including a world opened to friends by your multiplayer-sharing mod) and on dedicated Fabric servers. Every player who joins needs Fabric Loader, Fabric API, and this mod installed. No commands are needed.
+A client-and-server Fabric mod for Minecraft Java 26.3. This release also provides a generated Creative-mode world save in the **AbyssalRelics-Fabric-26.3-World.zip** asset. It works in single-player (including a world opened to friends by your multiplayer-sharing mod) and on dedicated Fabric servers. Every player who joins needs Fabric Loader, Fabric API, and this mod installed. No commands are needed.
 
 ## Easy install
 

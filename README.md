@@ -1,10 +1,10 @@
 # ✦ Abyssal Relics
 
-A survival-first collection of six boss-forged weapons, flashy abilities, and the all-six **Abyssal Archon** fusion weapon. This release includes both a **ready-to-open Fabric survival world** and the Fabric mod that adds the relics. The confirmed target is Minecraft Java 26.3.
+A survival-first collection of six boss-forged weapons, flashy abilities, and the all-six **Abyssal Archon** fusion weapon. This release includes both a **ready-to-open Fabric Creative-mode world** and the Fabric mod that adds the relics. The confirmed target is Minecraft Java 26.3.
 
 ## Quick install — prebuilt world, no commands
 
-Download **[AbyssalRelics-Fabric-26.3-World.zip](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.3.0/AbyssalRelics-Fabric-26.3-World.zip)** and extract it. Follow the included `INSTALL-THIS-FIRST.txt`: copy the `saves/AbyssalRelics` folder into your Fabric profile's `saves` folder, and copy the included mod JAR into that profile's `mods` folder. Install **Fabric API 0.169.0+26.3** in the same profile, then launch Minecraft 26.3 with Fabric Loader 0.20.1+ and choose **Singleplayer → AbyssalRelics**. No chat commands are needed.
+Download **[AbyssalRelics-Fabric-26.3-World.zip](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.3.0/AbyssalRelics-Fabric-26.3-World.zip)** and extract it. Follow the included `INSTALL-THIS-FIRST.txt`: copy the `saves/AbyssalRelics` folder into your Fabric profile's `saves` folder, and copy the included mod JAR into that profile's `mods` folder. Install **Fabric API 0.169.0+26.3** in the same profile, then launch Minecraft 26.3 with Fabric Loader 0.20.1+ and choose **Singleplayer → AbyssalRelics**. It opens in Creative mode and gives you the full relic set plus an in-game field guide on your first join. No chat commands are needed.
 
 - Windows default game folder: `%appdata%\\.minecraft`
 - macOS: `~/Library/Application Support/minecraft`

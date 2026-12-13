@@ -46,7 +46,8 @@ jobs:
           level-name=AbyssalRelics
           level-seed=2603260301
           level-type=minecraft:normal
-          gamemode=survival
+          gamemode=creative
+          force-gamemode=true
           difficulty=normal
           max-players=1
           online-mode=false
@@ -88,7 +89,7 @@ jobs:
           TAG_NAME: ${{ inputs.release_tag || github.ref_name }}
         run: |
           if ! gh release view "$TAG_NAME" >/dev/null 2>&1; then
-            gh release create "$TAG_NAME" --verify-tag --title "Abyssal Relics $TAG_NAME" --notes "Abyssal Relics includes a ready-to-open Fabric 26.3 survival world, a separate Fabric mod ZIP/JAR, and a Paper plugin/server kit. The world ZIP includes a no-command install guide; Fabric API is required, and every player joining a shared world needs the mod and API."
+            gh release create "$TAG_NAME" --verify-tag --title "Abyssal Relics $TAG_NAME" --notes "Abyssal Relics includes a ready-to-open Fabric 26.3 Creative-mode world, a separate Fabric mod ZIP/JAR, and a Paper plugin/server kit. The world ZIP includes a no-command install guide; Fabric API is required, and every player joining a shared world needs the mod and API."
           fi
       - name: Attach plugin and world bundle to this release
         if: github.event_name == 'push' || inputs.publish_release
