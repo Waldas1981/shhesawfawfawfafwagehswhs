@@ -9,12 +9,19 @@ DIST = ROOT / "dist"
 WORLD_PACK = ROOT / "world" / "datapacks" / "abyssal_relics"
 SERVER_KIT = ROOT / "server-kit"
 PLUGIN_JAR = ROOT / "target" / "AbyssalRelics.jar"
+FABRIC_BUILD = ROOT / "fabric-mod" / "build" / "libs"
 DIST.mkdir(exist_ok=True)
 
 if not PLUGIN_JAR.is_file():
-    raise SystemExit("Plugin jar not found. Run `mvn clean package` first.")
+    raise SystemExit("Paper plugin jar not found. Run `mvn clean package` first.")
+fabric_candidates = [path for path in FABRIC_BUILD.glob("abyssal-relics-fabric-*.jar")
+                     if not path.name.endswith("-sources.jar")]
+if len(fabric_candidates) != 1:
+    raise SystemExit("Expected one Fabric mod JAR. Run `fabric-mod/gradlew build` first.")
+FABRIC_JAR = fabric_candidates[0]
 
 shutil.copy2(PLUGIN_JAR, DIST / "AbyssalRelics.jar")
+shutil.copy2(FABRIC_JAR, DIST / "AbyssalRelics-Fabric-Mod.jar")
 
 with ZipFile(DIST / "AbyssalRelics-World-Datapack.zip", "w", ZIP_DEFLATED) as archive:
     for path in sorted(WORLD_PACK.rglob("*")):
@@ -38,6 +45,13 @@ with ZipFile(server_kit, "w", ZIP_DEFLATED) as archive:
         if path.is_file():
             archive.write(path, Path("AbyssalRelics-Paper-26.3/payload/abyssal_relics") / path.relative_to(WORLD_PACK))
 
+fabric_bundle = DIST / "AbyssalRelics-Fabric-26.3.zip"
+with ZipFile(fabric_bundle, "w", ZIP_DEFLATED) as archive:
+    archive.write(DIST / "AbyssalRelics-Fabric-Mod.jar",
+                  Path("AbyssalRelics-Fabric-26.3/AbyssalRelics-Fabric-Mod.jar"))
+    archive.write(ROOT / "fabric-mod" / "INSTALL-Fabric-26.3.txt",
+                  Path("AbyssalRelics-Fabric-26.3/INSTALL-THIS-FIRST.txt"))
+
 bundle = DIST / "AbyssalRelics-Complete-Bundle.zip"
 with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
     files = [
@@ -50,6 +64,13 @@ with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
         DIST / "AbyssalRelics.jar",
         DIST / "AbyssalRelics-World-Datapack.zip",
         DIST / "AbyssalRelics-Paper-26.3-Server-Kit.zip",
+        DIST / "AbyssalRelics-Fabric-Mod.jar",
+        fabric_bundle,
+        ROOT / "fabric-mod" / "README.md",
+        ROOT / "fabric-mod" / "INSTALL-Fabric-26.3.txt",
+        ROOT / "fabric-mod" / "build.gradle",
+        ROOT / "fabric-mod" / "gradle.properties",
+        ROOT / "fabric-mod" / "src" / "main" / "java" / "dev" / "abyssal" / "relics" / "fabric" / "AbyssalRelicsFabric.java",
     ]
     for path in files:
         if path.is_file():
@@ -61,4 +82,6 @@ with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
 print(f"Created {DIST / 'AbyssalRelics.jar'}")
 print(f"Created {DIST / 'AbyssalRelics-World-Datapack.zip'}")
 print(f"Created {server_kit}")
+print(f"Created {DIST / 'AbyssalRelics-Fabric-Mod.jar'}")
+print(f"Created {fabric_bundle}")
 print(f"Created {bundle}")

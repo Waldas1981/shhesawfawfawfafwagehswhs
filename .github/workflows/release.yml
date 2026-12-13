@@ -22,6 +22,9 @@ jobs:
           cache: maven
       - name: Build Paper plugin
         run: mvn --batch-mode --no-transfer-progress clean package
+      - name: Build Fabric 26.3 mod
+        working-directory: fabric-mod
+        run: ./gradlew --no-daemon build
       - name: Package installable world files
         run: python3 release-scripts/package_release.py
       - name: Ensure GitHub Release exists
@@ -30,10 +33,10 @@ jobs:
           TAG_NAME: ${{ github.ref_name }}
         run: |
           if ! gh release view "$TAG_NAME" >/dev/null 2>&1; then
-            gh release create "$TAG_NAME" --verify-tag --title "Abyssal Relics $TAG_NAME" --notes "A survival-first Paper 26.3 server kit with Java 25 setup scripts, the Paper server download, six boss-forged weapons, and a ready-to-install datapack. The installer checks the Paper download and puts everything in the right folders. See INSTALL-THIS-FIRST.txt in the server kit."
+            gh release create "$TAG_NAME" --verify-tag --title "Abyssal Relics $TAG_NAME" --notes "Abyssal Relics now includes a Fabric 26.3 mod for single-player and shared Fabric worlds, plus a separate Paper plugin/server kit. The Fabric ZIP includes a no-command install guide; everyone joining a shared world needs the mod and matching Fabric API."
           fi
       - name: Attach plugin and world bundle to this release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ github.ref_name }}
-        run: gh release upload "$TAG_NAME" dist/AbyssalRelics-Paper-26.3-Server-Kit.zip dist/AbyssalRelics.jar dist/AbyssalRelics-World-Datapack.zip dist/AbyssalRelics-Complete-Bundle.zip --clobber
+        run: gh release upload "$TAG_NAME" dist/AbyssalRelics-Fabric-26.3.zip dist/AbyssalRelics-Fabric-Mod.jar dist/AbyssalRelics-Paper-26.3-Server-Kit.zip dist/AbyssalRelics.jar dist/AbyssalRelics-World-Datapack.zip dist/AbyssalRelics-Complete-Bundle.zip --clobber

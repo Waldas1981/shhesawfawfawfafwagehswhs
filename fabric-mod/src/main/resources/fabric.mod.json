@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "abyssal_relics",
+  "version": "${version}",
+  "name": "Abyssal Relics",
+  "description": "Six boss-forged weapons, cinematic abilities, and the Abyssal Archon. Works in single-player and Fabric multiplayer.",
+  "authors": ["Arena"],
+  "contact": {
+    "sources": "https://github.com/Waldas1981/shhesawfawfawfafwagehswhs"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.abyssal.relics.fabric.AbyssalRelicsFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.169.0+26.3"
+  }
+}

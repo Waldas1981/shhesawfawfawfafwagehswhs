@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "EDE",
+    "DCD",
+    " M "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "item": "abyssal_relics:earth_core"
+    },
+    "M": {
+      "item": "minecraft:mace"
+    }
+  },
+  "result": {
+    "id": "abyssal_relics:earthshatter",
+    "count": 1
+  }
+}

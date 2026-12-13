@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ABC",
+    "DEF",
+    "GHI"
+  ],
+  "key": {
+    "A": {
+      "item": "abyssal_relics:stormcaller"
+    },
+    "B": {
+      "item": "abyssal_relics:frostbite"
+    },
+    "C": {
+      "item": "abyssal_relics:emberfall"
+    },
+    "D": {
+      "item": "abyssal_relics:tidebreaker"
+    },
+    "E": {
+      "item": "abyssal_relics:earthshatter"
+    },
+    "F": {
+      "item": "abyssal_relics:voidwalker"
+    },
+    "G": {
+      "item": "minecraft:nether_star"
+    },
+    "H": {
+      "item": "minecraft:beacon"
+    },
+    "I": {
+      "item": "minecraft:dragon_egg"
+    }
+  },
+  "result": {
+    "id": "abyssal_relics:abyssal_archon",
+    "count": 1
+  }
+}

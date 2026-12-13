@@ -1,0 +1,17 @@
+ABYSSAL RELICS — FABRIC 26.3
+
+NO COMMANDS NEEDED. JUST DROP THE MOD FILE INTO THE MODS FOLDER.
+
+1. Open Minecraft Launcher and start the Fabric profile for Minecraft 26.3 once.
+2. Download AbyssalRelics-Fabric-Mod.jar.
+3. Put that JAR in the `mods` folder for the Fabric profile. Do not unzip it.
+4. Make sure Fabric API 0.169.0+26.3 or newer is in the same `mods` folder. Many Fabric modpacks already include it.
+5. Restart the Fabric profile. Open your world and use the normal recipe book/crafting table; no chat commands are needed.
+
+Windows standard folder: %appdata%\.minecraft\mods
+macOS standard folder: ~/Library/Application Support/minecraft/mods
+Linux standard folder: ~/.minecraft/mods
+
+If you use a launcher modpack, open that profile's folder and use its own `mods` folder instead. Every friend joining the shared Fabric world also needs the mod and Fabric API installed in their 26.3 Fabric profile.
+
+Survival: boss cores drop from the Ender Dragon, Wither, Elder Guardian, and Warden. Blazes and Endermen have rare drops. Craft the six relics, then combine all six with a Nether Star, Beacon, and Dragon Egg in a 3x3 table for the Abyssal Archon. Weapons are also in the creative Combat tab; cores are in Ingredients.

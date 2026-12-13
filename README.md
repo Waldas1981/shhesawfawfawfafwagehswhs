@@ -1,36 +1,34 @@
 # ✦ Abyssal Relics
 
-A polished, survival-first **Paper 1.21.4** weapons expansion: hunt ancient bosses for six uniquely forged relics, master their active abilities, then fuse **all six** into the outrageously powerful **Abyssal Archon**. Includes a small world datapack for a cinematic first-join welcome and world flavor.
+A survival-first collection of six boss-forged weapons, flashy abilities, and the all-six **Abyssal Archon** fusion weapon. The current build is a **Fabric mod for Minecraft Java 26.3**, so it runs inside your Fabric single-player world and works with Fabric world-sharing mods. It is not a Paper plugin.
 
-## Quick start — easiest Paper server setup
+## Quick install — Fabric, no commands
 
-Download **`AbyssalRelics-Paper-26.3-Server-Kit.zip`** from the [Releases page](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/latest). This installer creates a clean Paper 26.3 server folder with the plugin, world datapack, starter survival settings, and launch script in the right places. It downloads the latest stable Paper 26.3 build from PaperMC and verifies its SHA-256 checksum for you.
+Download **[AbyssalRelics-Fabric-26.3.zip](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.3.0/AbyssalRelics-Fabric-26.3.zip)** and extract it. Drop `AbyssalRelics-Fabric-Mod.jar` into your Fabric profile's `mods` folder, then restart Minecraft. Make sure that profile is **Minecraft 26.3**, has **Fabric Loader 0.20.1+**, and includes **Fabric API 0.169.0+26.3**. Every friend joining the shared world needs the same mod and Fabric API. No chat commands or separate world datapack are required.
 
-1. Install 64-bit **Java 25**.
-2. Extract the ZIP to a normal folder.
-3. Windows: double-click `INSTALL-Windows.bat`. Mac/Linux: run `./install-unix.sh` in a terminal from the extracted folder (Python 3 and `curl` are needed).
-4. Read the Minecraft EULA. Type `Y` only if you accept it.
-5. Start the newly created server using `server/START-Windows.bat` on Windows or `server/start-unix.sh` on Mac/Linux.
-6. Wait for Paper to finish its first startup: that creates your playable world. Stop the server safely by typing `stop` in its console.
+- Windows default `mods` folder: `%appdata%\\.minecraft\\mods`
+- macOS: `~/Library/Application Support/minecraft/mods`
+- Linux: `~/.minecraft/mods`
+- Modpack launchers have a separate `mods` folder inside each profile.
 
-You do **not** need to create plugin or datapack folders yourself. The server kit creates a separate `server/` beside the installer; it will not overwrite an existing server. To connect from the same computer, use `localhost`.
+The mod adds recipes, custom icons, boss-core drops, cooldown abilities, and creative tabs. Your own world save stays on your computer; install the mod into that world rather than replacing the save.
 
-**Already have a Paper 26.3 server?** Install `AbyssalRelics.jar` into its `plugins/` folder and copy `world/datapacks/abyssal_relics/` into `<your-world>/datapacks/abyssal_relics/`, then restart. Use `/relics` in game for the field guide. Operators can test with `/relics give <player> all`.
+### Paper server alternative
 
-The release includes a world datapack, not pre-generated terrain: Paper generates the actual world on first startup. The datapack targets Minecraft 26.3 only. Back up an existing world before upgrading: opening a world in 26.3 converts it, and it cannot safely be reopened in an older release. See [`world/README.md`](world/README.md).
+A separate Paper plugin build and [Paper 26.3 server kit](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.2.0/AbyssalRelics-Paper-26.3-Server-Kit.zip) are available for plugin servers only. **Do not install the Paper JAR in Fabric.**
 
 ## The six relics
 
 | Relic | Ancient core | How to find it | Right-click ability |
 |---|---|---|---|
-| **Stormcaller** · diamond sword | Heart of the Tempest | Ender Dragon | **Tempest Break:** lightning-mark a target and blast forward in a thunder dash |
-| **Frostbite** · netherite axe | Glacier's Soul | Wither | **Glacial Prison:** damage and heavily slow nearby enemies |
-| **Emberfall** · bow | Sunforged Ember | Blaze · 2.5% drop chance | **Solar Volley:** fire a fast, critical, burning arrow |
-| **Tidebreaker** · trident | Abyssal Pearl | Elder Guardian | **Riptide Rupture:** send a forward-rushing wave that damages and launches foes |
-| **Earthshatter** · mace | Warden's Echo | Warden | **Seismic Verdict:** leap, crash down, and blast nearby foes with knockback |
-| **Voidwalker** · netherite sword | Riftbound Eye | Enderman · 1.5% drop chance | **Umbral Step:** phase to the nearest safe landing spot in your line of sight |
+| **Stormcaller** | Heart of the Tempest | Ender Dragon | **Tempest Break:** lightning strike on the foe in your sights |
+| **Frostbite** | Glacier's Soul | Wither | **Glacial Prison:** damage and heavily slow nearby enemies |
+| **Emberfall** | Sunforged Ember | Blaze · 2.5% drop chance | **Solar Volley:** sear a distant target with star-flame |
+| **Tidebreaker** | Abyssal Pearl | Elder Guardian | **Riptide Rupture:** send a forward wave that damages and launches foes |
+| **Earthshatter** | Warden's Echo | Warden | **Seismic Verdict:** damage nearby foes and blast them back |
+| **Voidwalker** | Riftbound Eye | Enderman · 1.5% drop chance | **Umbral Step:** teleport a short distance through the void |
 
-Boss cores are custom-marked items: an ordinary vanilla item of the same material will **not** work in the relic recipes. The recipes are unlocked in each player's recipe book on join. Each weapon also has a distinct melee bonus and passive effect. All relics are unbreakable, carry a glowing custom name, and have configurable ability cooldowns.
+Each core is a registered Fabric item, so ordinary vanilla items cannot substitute for it. Custom item icons, names, and ability hints are included. Relics have bonus attack damage and cooldowns; abilities run server-side for shared-world multiplayer.
 
 ### Relic forge recipes
 
@@ -54,7 +52,7 @@ T trident          D diamond          N netherite sword
 N nautilus shell   M mace             S ender pearl
 ```
 
-The recipes are unlocked in each player's recipe book on join, where the exact patterns are visible.
+Use the patterns above at a crafting table. The recipe JSON files are included in the Fabric mod and load automatically.
 
 ## Ascension: the Abyssal Archon
 
@@ -66,27 +64,24 @@ Tidebreaker  Earthshatter Voidwalker
 Nether Star  Beacon       Dragon Egg
 ```
 
-The result is the **Abyssal Archon**, a netherite sword with +14 bonus melee damage, withering strikes, lifesteal, and a powerful defensive shield. **Shift + right-click** to cast *Eclipse of Creation*: a huge void nova that scorches and withers nearby enemies, knocks them back, and restores health. Its default cooldown is 24 seconds.
-
-## Admin and tuning
-
-- `/relics` — field guide and progression tips.
-- `/relics give <player> <weapon|all>` — operator-only testing command. Weapon names: `stormcaller`, `frostbite`, `emberfall`, `tidebreaker`, `earthshatter`, `voidwalker`, `abyssal_archon`.
-- Edit `plugins/AbyssalRelics/config.yml` to tune `cooldowns.*`, the rare blaze/enderman core drop chances, or ability-ready hints. Restart after editing.
+The result is the **Abyssal Archon**, a custom sword with +14 bonus attack damage. **Shift + right-click** to cast *Eclipse of Creation*: a huge void nova that scorches and withers nearby enemies, knocks them back, grants you resistance, and restores health. Its cooldown is 24 seconds.
 
 ## Build from source
 
+The Fabric mod project is in `fabric-mod/` and uses Fabric Loom. The older Paper plugin project is in the root Maven build.
+
 ```sh
-mvn clean package
+cd fabric-mod
+./gradlew build
 ```
 
-The output is `target/AbyssalRelics.jar`. The release workflow compiles the plugin and publishes a one-click Paper server kit, the standalone plugin, the datapack, and the complete source bundle for each version tag.
+The Fabric JAR is produced in `fabric-mod/build/libs/`. Tagged releases include the Fabric mod ZIP/JAR, the optional Paper server kit, and source bundle.
 
 ## Compatibility and notes
 
-- Paper 26.3 / Java 25. The plugin uses the Paper 26.3 API and declares `api-version: '26.3'`; it will not load on older server versions.
-- The included datapack declares Minecraft 26.3 data-pack format 121.0.
-- No extra plugin dependencies or resource pack required.
-- Boss cores are awarded on death; a player kill is not required.
-- Abilities affect nearby living entities, including other players—use suitable PvP and mob-griefing settings for your server.
-- The datapack runs a tiny welcome check once per player; it does not alter terrain, loot tables, or vanilla progression.
+- Main version: Fabric Loader 0.20.1+, Fabric API 0.169.0+26.3+, Minecraft Java 26.3, Java 25+.
+- The Fabric mod must be installed on the host and every joining player because it registers custom items.
+- All players need matching Minecraft and Fabric mod versions. The mod works in single-player and with Fabric-based world-sharing mods.
+- Boss cores drop when the mob dies; player kill credit is not required.
+- Ability attacks can hit other nearby players as well as mobs. Set server PvP rules as appropriate.
+- Back up worlds before changing Minecraft versions.

@@ -1,5 +1,7 @@
 target/
 dist/
+.gradle/
+**/build/
 *.class
 .idea/
 .vscode/
