@@ -155,7 +155,7 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                 burst(level, player.position(), ParticleTypes.ELECTRIC_SPARK, 42, 0.65);
                 if (target != null) {
                     hurt(target, player, level, damage);
-                    level.sendParticles(ParticleTypes.FLASH, target.getX(), target.getY() + 1,
+                    level.sendParticles(ParticleTypes.END_ROD, target.getX(), target.getY() + 1,
                         target.getZ(), 1, 0, 0, 0, 0);
                 }
                 play(level, player, sound("item.trident.thunder"), 1.1F, .75F);
@@ -205,14 +205,14 @@ public final class AbyssalRelicsFabric implements ModInitializer {
             }
             case VOID -> {
                 Vec3 look = player.getLookAngle().normalize();
-                boolean moved = player.randomTeleport(player.getX() + look.x * 8,
-                    player.getY() + Math.max(-1.5, Math.min(1.5, look.y * 5)),
-                    player.getZ() + look.z * 8, true);
+                double dx = look.x * 8;
+                double dy = Math.max(-1.5, Math.min(1.5, look.y * 5));
+                double dz = look.z * 8;
+                boolean moved = level.noCollision(player, player.getBoundingBox().move(dx, dy, dz));
+                if (moved) player.teleportTo(player.getX() + dx, player.getY() + dy, player.getZ() + dz);
                 if (moved) {
                     burst(level, player.position(), ParticleTypes.PORTAL, 80, .8);
                     play(level, player, sound("entity.enderman.teleport"), 1, .8F);
-                } else {
-                    player.displayClientMessage(Component.literal("§5The void has no safe foothold."), true);
                 }
             }
             case ARCHON -> {
@@ -227,7 +227,7 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                 player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 1));
                 player.heal(8.0F);
                 burst(level, player.position(), ParticleTypes.PORTAL, 180, 1.3);
-                burst(level, player.position(), ParticleTypes.FLASH, 2, .2);
+                burst(level, player.position(), ParticleTypes.END_ROD, 2, .2);
                 play(level, player, sound("item.totem.use"), 1.8F, .55F);
             }
         }
@@ -256,14 +256,14 @@ public final class AbyssalRelicsFabric implements ModInitializer {
             spread, spread, spread, particle == ParticleTypes.FLAME ? .06 : .12);
     }
 
-    private static Holder<SoundEvent> sound(String path) {
-        return Holder.direct(BuiltInRegistries.SOUND_EVENT.getValue(Identifier.withDefaultNamespace(path)));
+    private static SoundEvent sound(String path) {
+        return BuiltInRegistries.SOUND_EVENT.getValue(Identifier.withDefaultNamespace(path));
     }
 
     private static void play(ServerLevel level, Player player,
-                             net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> sound,
+                             net.minecraft.sounds.SoundEvent sound,
                              float volume, float pitch) {
-        level.playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, volume, pitch);
+        level.playSound(player, player.blockPosition(), sound, SoundSource.PLAYERS, volume, pitch);
     }
 }
 
@@ -300,14 +300,11 @@ final class RelicWeaponItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
-        if (ability == RelicAbility.ARCHON && !player.isShiftKeyDown()) {
-            player.displayClientMessage(Component.literal("§dHold sneak and right-click to use Eclipse of Creation."), true);
-            return InteractionResult.SUCCESS;
-        }
-        if (player.getCooldowns().isOnCooldown(this)) return InteractionResult.CONSUME;
-        player.getCooldowns().addCooldown(this, cooldownSeconds * 20);
+        if (ability == RelicAbility.ARCHON && !player.isShiftKeyDown()) return InteractionResult.SUCCESS;
+        Identifier itemId = BuiltInRegistries.ITEM.getKey(this);
+        if (player.getCooldowns().isOnCooldown(itemId)) return InteractionResult.CONSUME;
+        player.getCooldowns().addCooldown(itemId, cooldownSeconds * 20);
         AbyssalRelicsFabric.cast(player, serverLevel, ability, damage);
-        player.displayClientMessage(Component.literal("§d✦ " + abilityName(ability) + " unleashed"), true);
         return InteractionResult.SUCCESS;
     }
 
