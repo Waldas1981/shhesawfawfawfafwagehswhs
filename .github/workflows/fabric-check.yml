@@ -25,4 +25,14 @@ jobs:
           java-version: '25'
       - name: Build Fabric 26.3 mod
         working-directory: fabric-mod
-        run: ./gradlew --no-daemon build
+        shell: bash
+        run: |
+          set +e
+          ./gradlew --no-daemon build --stacktrace > fabric-build.log 2>&1
+          result=$?
+          cat fabric-build.log
+          if [ "$result" -ne 0 ]; then
+            details=$(tail -n 45 fabric-build.log | tr '\\n' ' ')
+            echo "::error title=Fabric Gradle build failed::$details"
+            exit "$result"
+          fi
