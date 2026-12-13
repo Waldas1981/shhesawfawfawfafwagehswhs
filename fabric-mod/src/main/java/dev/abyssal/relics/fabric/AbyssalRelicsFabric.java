@@ -10,9 +10,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -144,7 +143,6 @@ public final class AbyssalRelicsFabric implements ModInitializer {
 
     private static void addDrop(LootTable.Builder table, Item item, float chance) {
         LootPool.Builder pool = LootPool.lootPool()
-            .setRolls(ConstantValue.exactly(1))
             .add(LootItem.lootTableItem(item));
         if (chance < 1.0F) pool.when(LootItemRandomChanceCondition.randomChance(chance));
         table.withPool(pool);
@@ -160,7 +158,7 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                     level.sendParticles(ParticleTypes.FLASH, target.getX(), target.getY() + 1,
                         target.getZ(), 1, 0, 0, 0, 0);
                 }
-                play(level, player, SoundEvents.ITEM_TRIDENT_THUNDER, 1.1F, .75F);
+                play(level, player, sound("item.trident.thunder"), 1.1F, .75F);
             }
             case FROST -> {
                 for (LivingEntity target : nearby(player, level, 6)) {
@@ -169,7 +167,7 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                     target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
                 }
                 burst(level, player.position(), ParticleTypes.SNOWFLAKE, 110, 1.1);
-                play(level, player, SoundEvents.BLOCK_GLASS_BREAK, 1.25F, .65F);
+                play(level, player, sound("block.glass.break"), 1.25F, .65F);
             }
             case EMBER -> {
                 LivingEntity target = aimedTarget(player, level, 28, .6);
@@ -181,7 +179,7 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                     Vec3 end = player.position().add(player.getLookAngle().scale(9));
                     burst(level, end, ParticleTypes.FLAME, 36, .5);
                 }
-                play(level, player, SoundEvents.ITEM_FIRECHARGE_USE, 1, 1.25F);
+                play(level, player, sound("item.firecharge.use"), 1, 1.25F);
             }
             case TIDE -> {
                 Vec3 look = player.getLookAngle().normalize();
@@ -193,7 +191,7 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                         burst(level, target.position(), ParticleTypes.SPLASH, 22, .5);
                     }
                 }
-                play(level, player, SoundEvents.ITEM_TRIDENT_RIPTIDE_3, 1.1F, .8F);
+                play(level, player, sound("item.trident.riptide_3"), 1.1F, .8F);
             }
             case EARTH -> {
                 for (LivingEntity target : nearby(player, level, 5.5)) {
@@ -203,7 +201,7 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                 }
                 burst(level, player.position(), ParticleTypes.CLOUD, 80, 1.2);
                 burst(level, player.position(), ParticleTypes.CRIT, 36, .7);
-                play(level, player, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.1F, .7F);
+                play(level, player, sound("entity.generic.explode"), 1.1F, .7F);
             }
             case VOID -> {
                 Vec3 look = player.getLookAngle().normalize();
@@ -212,7 +210,7 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                     player.getZ() + look.z * 8, true);
                 if (moved) {
                     burst(level, player.position(), ParticleTypes.PORTAL, 80, .8);
-                    play(level, player, SoundEvents.ENTITY_ENDERMAN_TELEPORT, 1, .8F);
+                    play(level, player, sound("entity.enderman.teleport"), 1, .8F);
                 } else {
                     player.displayClientMessage(Component.literal("§5The void has no safe foothold."), true);
                 }
@@ -230,7 +228,7 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                 player.heal(8.0F);
                 burst(level, player.position(), ParticleTypes.PORTAL, 180, 1.3);
                 burst(level, player.position(), ParticleTypes.FLASH, 2, .2);
-                play(level, player, SoundEvents.ITEM_TOTEM_USE, 1.8F, .55F);
+                play(level, player, sound("item.totem.use"), 1.8F, .55F);
             }
         }
     }
@@ -256,6 +254,10 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                               int count, double spread) {
         level.sendParticles(particle, pos.x, pos.y + 1, pos.z, count,
             spread, spread, spread, particle == ParticleTypes.FLAME ? .06 : .12);
+    }
+
+    private static Holder<SoundEvent> sound(String path) {
+        return Holder.direct(BuiltInRegistries.SOUND_EVENT.getValue(Identifier.withDefaultNamespace(path)));
     }
 
     private static void play(ServerLevel level, Player player,

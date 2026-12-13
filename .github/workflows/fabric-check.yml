@@ -31,8 +31,8 @@ jobs:
           ./gradlew --no-daemon build --stacktrace > fabric-build.log 2>&1
           result=$?
           if [ "$result" -ne 0 ]; then
-            details=$(grep -A3 -B1 -E 'error:|^FAILURE:|What went wrong:|^> ' fabric-build.log | head -n 120 | base64 -w0)
-            echo "::error title=Fabric Gradle diagnostic (base64)::LOG64:$details"
+            grep -A3 -B1 -E 'error:|^FAILURE:|What went wrong:|^> ' fabric-build.log | head -n 160 > fabric-diagnostics.txt
+            python3 -c 'import base64,pathlib; encoded=base64.b64encode(pathlib.Path("fabric-diagnostics.txt").read_bytes()).decode(); [print(f"::error title=Fabric Gradle diagnostic part {i // 2400 + 1} (base64)::LOG64:{encoded[i:i+2400]}") for i in range(0,len(encoded),2400)]'
             exit "$result"
           fi
           cat fabric-build.log
