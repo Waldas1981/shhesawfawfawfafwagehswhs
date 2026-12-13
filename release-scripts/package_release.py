@@ -20,7 +20,8 @@ fabric_candidates = [path for path in FABRIC_BUILD.glob("abyssal-relics-fabric-*
 if len(fabric_candidates) != 1:
     raise SystemExit("Expected one Fabric mod JAR. Run `fabric-mod/gradlew build` first.")
 FABRIC_JAR = fabric_candidates[0]
-if not (FABRIC_WORLD / "level.dat").is_file() or not (FABRIC_WORLD / "region").is_dir():
+if not (FABRIC_WORLD / "level.dat").is_file() or not any(
+        path.is_dir() for path in FABRIC_WORLD.rglob("region")):
     raise SystemExit("Generated Fabric world save is missing level.dat or region data.")
 
 shutil.copy2(PLUGIN_JAR, DIST / "AbyssalRelics.jar")

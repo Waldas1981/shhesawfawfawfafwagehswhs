@@ -72,8 +72,13 @@ if not ready or process.returncode != 0:
     if not ready:
         raise SystemExit("Fabric server never reached its ready state; no world was generated.")
     raise SystemExit(f"Fabric server shutdown/build failed with exit code {process.returncode}.")
-if not (WORLD / "level.dat").is_file() or not (WORLD / "region").is_dir():
-    raise SystemExit("Fabric server exited without producing a complete world save.")
+if not (WORLD / "level.dat").is_file():
+    candidates = [str(path) for path in PROJECT.rglob("level.dat")
+                  if ".gradle" not in path.parts and "build" not in path.parts]
+    raise SystemExit(f"No level.dat in {WORLD}; discovered saves: {candidates}")
+if not any(path.is_dir() for path in WORLD.rglob("region")):
+    children = [str(path.relative_to(WORLD)) for path in WORLD.rglob("*") if path.is_dir()]
+    raise SystemExit(f"No region data in {WORLD}; directories: {children}")
 if not (WORLD / "datapacks" / "abyssal_relics" / "pack.mcmeta").is_file():
     raise SystemExit("The Abyssal Relics welcome datapack is missing from the generated save.")
 
