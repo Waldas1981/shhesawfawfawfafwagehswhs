@@ -56,7 +56,15 @@ jobs:
           simulation-distance=6
           PROPERTIES
           cp -R world/datapacks/abyssal_relics fabric-mod/world-generation/AbyssalRelics/datapacks/
-          python3 release-scripts/generate_fabric_world.py
+          set +e
+          python3 release-scripts/generate_fabric_world.py > fabric-mod/world-generation.log 2>&1
+          result=$?
+          if [ "$result" -ne 0 ]; then
+            tail -n 120 fabric-mod/world-generation.log > fabric-mod/world-generation-diagnostics.txt
+            python3 -c 'import base64,pathlib; encoded=base64.b64encode(pathlib.Path("fabric-mod/world-generation-diagnostics.txt").read_bytes()).decode(); [print(f"::error title=World generation log part {i // 2400 + 1} (base64)::LOG64:{encoded[i:i+2400]}") for i in range(0,len(encoded),2400)]'
+            exit "$result"
+          fi
+          cat fabric-mod/world-generation.log
       - name: Package installable world files
         run: python3 release-scripts/package_release.py
       - name: Upload packaged files for CI/manual validation
