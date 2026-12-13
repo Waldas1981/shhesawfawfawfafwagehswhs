@@ -14,4 +14,4 @@ Linux standard folder: ~/.minecraft/mods
 
 If you use a launcher modpack, open that profile's folder and use its own `mods` folder instead. Every friend joining the shared Fabric world also needs the mod and Fabric API installed in their 26.3 Fabric profile.
 
-Survival: boss cores drop from the Ender Dragon, Wither, Elder Guardian, and Warden. Blazes and Endermen have rare drops. Craft the six relics, then combine all six with a Nether Star, Beacon, and Dragon Egg in a 3x3 table for the Abyssal Archon. Weapons are also in the creative Combat tab; cores are in Ingredients.
+Survival: boss cores drop from the Ender Dragon, Wither, Elder Guardian, and Warden. Blazes and Endermen have rare drops. Craft the six relics, then combine all six with a Nether Star, Beacon, and Dragon Egg in a 3x3 table for the Abyssal Archon. No commands are needed.

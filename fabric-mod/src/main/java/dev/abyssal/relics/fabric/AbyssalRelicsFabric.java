@@ -2,11 +2,9 @@ package dev.abyssal.relics.fabric;
 
 import java.util.List;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInLootTables;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -14,7 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.valueproviders.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,7 +20,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
@@ -58,17 +55,8 @@ public final class AbyssalRelicsFabric implements ModInitializer {
     public static final Item VOIDWALKER = relic("voidwalker", "netherite_sword", 4, 8, 8);
     public static final Item ABYSSAL_ARCHON = relic("abyssal_archon", "netherite_sword", 14, 24, 24);
 
-    private static final List<Item> WEAPONS = List.of(STORMCALLER, FROSTBITE, EMBERFALL,
-        TIDEBREAKER, EARTHSHATTER, VOIDWALKER, ABYSSAL_ARCHON);
-    private static final List<Item> CORES = List.of(STORM_CORE, FROST_CORE, EMBER_CORE,
-        TIDE_CORE, EARTH_CORE, VOID_CORE);
-
     @Override
     public void onInitialize() {
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
-            .register(entries -> WEAPONS.forEach(entries::accept));
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
-            .register(entries -> CORES.forEach(entries::accept));
         registerBossDrops();
     }
 
@@ -140,10 +128,10 @@ public final class AbyssalRelicsFabric implements ModInitializer {
     private void registerBossDrops() {
         LootTableEvents.MODIFY.register((key, table, source, registries) -> {
             if (!source.isBuiltin()) return;
-            if (key.equals(BuiltInLootTables.ENDER_DRAGON)) addDrop(table, STORM_CORE, 1.0F);
-            if (key.equals(BuiltInLootTables.WITHER)) addDrop(table, FROST_CORE, 1.0F);
-            if (key.equals(BuiltInLootTables.ELDER_GUARDIAN)) addDrop(table, TIDE_CORE, 1.0F);
-            if (key.equals(BuiltInLootTables.WARDEN)) addDrop(table, EARTH_CORE, 1.0F);
+            if (key.equals(entityLoot("ender_dragon"))) addDrop(table, STORM_CORE, 1.0F);
+            if (key.equals(entityLoot("wither"))) addDrop(table, FROST_CORE, 1.0F);
+            if (key.equals(entityLoot("elder_guardian"))) addDrop(table, TIDE_CORE, 1.0F);
+            if (key.equals(entityLoot("warden"))) addDrop(table, EARTH_CORE, 1.0F);
             if (key.equals(entityLoot("blaze"))) addDrop(table, EMBER_CORE, .025F);
             if (key.equals(entityLoot("enderman"))) addDrop(table, VOID_CORE, .015F);
         });

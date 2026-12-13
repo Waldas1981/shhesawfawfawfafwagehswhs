@@ -8,7 +8,7 @@ A client-and-server Fabric mod for Minecraft Java 26.3. It works in single-playe
 2. Download the matching **Fabric API 26.3** file if your modpack does not already include Fabric API.
 3. Download `AbyssalRelics-Fabric-26.3.jar` and drop it into that profile's `mods` folder. Do not unzip the JAR.
 4. Restart the game. Repeat steps 2–3 for every friend who joins your shared world.
-5. Find relic recipes in the recipe book as you collect their ingredients. Bosses drop ancient cores. The relics appear in the Combat creative tab; cores appear in Ingredients.
+5. Find relic recipes in the recipe book as you collect their ingredients. Bosses drop the ancient cores. No cheats or commands are required.
 
 On Windows, the standard game mods folder is `%appdata%\.minecraft\mods`. If your launcher uses a separate modpack instance, use that instance's `mods` folder instead. On macOS, use `~/Library/Application Support/minecraft/mods`; on Linux, use `~/.minecraft/mods`.
 
