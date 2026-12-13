@@ -7,6 +7,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 WORLD_PACK = ROOT / "world" / "datapacks" / "abyssal_relics"
+SERVER_KIT = ROOT / "server-kit"
 PLUGIN_JAR = ROOT / "target" / "AbyssalRelics.jar"
 DIST.mkdir(exist_ok=True)
 
@@ -20,6 +21,23 @@ with ZipFile(DIST / "AbyssalRelics-World-Datapack.zip", "w", ZIP_DEFLATED) as ar
         if path.is_file():
             archive.write(path, Path("abyssal_relics") / path.relative_to(WORLD_PACK))
 
+server_kit = DIST / "AbyssalRelics-Paper-26.3-Server-Kit.zip"
+kit_files = [
+    SERVER_KIT / "INSTALL-THIS-FIRST.txt",
+    SERVER_KIT / "INSTALL-Windows.bat",
+    SERVER_KIT / "install-windows.ps1",
+    SERVER_KIT / "install-unix.sh",
+]
+if any(not path.is_file() for path in kit_files):
+    raise SystemExit("Server kit installer files are missing.")
+with ZipFile(server_kit, "w", ZIP_DEFLATED) as archive:
+    for path in kit_files:
+        archive.write(path, Path("AbyssalRelics-Paper-26.3") / path.name)
+    archive.write(DIST / "AbyssalRelics.jar", Path("AbyssalRelics-Paper-26.3/payload/AbyssalRelics.jar"))
+    for path in sorted(WORLD_PACK.rglob("*")):
+        if path.is_file():
+            archive.write(path, Path("AbyssalRelics-Paper-26.3/payload/abyssal_relics") / path.relative_to(WORLD_PACK))
+
 bundle = DIST / "AbyssalRelics-Complete-Bundle.zip"
 with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
     files = [
@@ -31,6 +49,7 @@ with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
         ROOT / "world" / "README.md",
         DIST / "AbyssalRelics.jar",
         DIST / "AbyssalRelics-World-Datapack.zip",
+        DIST / "AbyssalRelics-Paper-26.3-Server-Kit.zip",
     ]
     for path in files:
         if path.is_file():
@@ -41,4 +60,5 @@ with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
 
 print(f"Created {DIST / 'AbyssalRelics.jar'}")
 print(f"Created {DIST / 'AbyssalRelics-World-Datapack.zip'}")
+print(f"Created {server_kit}")
 print(f"Created {bundle}")

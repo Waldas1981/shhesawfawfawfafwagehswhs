@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>dev.abyssal</groupId>
   <artifactId>abyssal-relics</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
   <name>Abyssal Relics</name>
   <description>Six boss-forged relic weapons and the Abyssal Archon god weapon for Paper.</description>
   <properties>

@@ -2,17 +2,22 @@
 
 A polished, survival-first **Paper 1.21.4** weapons expansion: hunt ancient bosses for six uniquely forged relics, master their active abilities, then fuse **all six** into the outrageously powerful **Abyssal Archon**. Includes a small world datapack for a cinematic first-join welcome and world flavor.
 
-## Quick start
+## Quick start — easiest Paper server setup
 
-**Requirements:** Minecraft Java server 26.3, Paper, Java 25. This release is specifically built for the 26.3 API; it will not load on 1.21.x servers.
+Download **`AbyssalRelics-Paper-26.3-Server-Kit.zip`** from the [Releases page](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/latest). This installer creates a clean Paper 26.3 server folder with the plugin, world datapack, starter survival settings, and launch script in the right places. It downloads the latest stable Paper 26.3 build from PaperMC and verifies its SHA-256 checksum for you.
 
-1. Build the plugin with `mvn clean package` (or download `AbyssalRelics.jar` from Releases).
-2. Copy `target/AbyssalRelics.jar` into your server's `plugins/` folder.
-3. Copy `world/datapacks/abyssal_relics/` into `<your-world>/datapacks/abyssal_relics/`.
-4. Start or restart the server. Check `/plugins`, then run `/reload` only if you installed the datapack while the server was already running; a restart is recommended.
-5. Use `/relics` in game for the field guide. Operators can test with `/relics give <player> all`.
+1. Install 64-bit **Java 25**.
+2. Extract the ZIP to a normal folder.
+3. Windows: double-click `INSTALL-Windows.bat`. Mac/Linux: run `./install-unix.sh` in a terminal from the extracted folder (Python 3 and `curl` are needed).
+4. Read the Minecraft EULA. Type `Y` only if you accept it.
+5. Start the newly created server using `server/START-Windows.bat` on Windows or `server/start-unix.sh` on Mac/Linux.
+6. Wait for Paper to finish its first startup: that creates your playable world. Stop the server safely by typing `stop` in its console.
 
-The repository contains the **world datapack**, not a pre-generated save: Minecraft generates the actual terrain for your server and seed. The datapack targets Minecraft 26.3 only. Back up an existing world before upgrading: opening a world in 26.3 converts it, and it cannot safely be reopened in an older release. See [`world/README.md`](world/README.md).
+You do **not** need to create plugin or datapack folders yourself. The server kit creates a separate `server/` beside the installer; it will not overwrite an existing server. To connect from the same computer, use `localhost`.
+
+**Already have a Paper 26.3 server?** Install `AbyssalRelics.jar` into its `plugins/` folder and copy `world/datapacks/abyssal_relics/` into `<your-world>/datapacks/abyssal_relics/`, then restart. Use `/relics` in game for the field guide. Operators can test with `/relics give <player> all`.
+
+The release includes a world datapack, not pre-generated terrain: Paper generates the actual world on first startup. The datapack targets Minecraft 26.3 only. Back up an existing world before upgrading: opening a world in 26.3 converts it, and it cannot safely be reopened in an older release. See [`world/README.md`](world/README.md).
 
 ## The six relics
 
@@ -75,7 +80,7 @@ The result is the **Abyssal Archon**, a netherite sword with +14 bonus melee dam
 mvn clean package
 ```
 
-The output is `target/AbyssalRelics.jar`. The release workflow compiles the plugin and publishes the jar, the datapack, and a complete install bundle whenever a GitHub Release is published.
+The output is `target/AbyssalRelics.jar`. The release workflow compiles the plugin and publishes a one-click Paper server kit, the standalone plugin, the datapack, and the complete source bundle for each version tag.
 
 ## Compatibility and notes
 

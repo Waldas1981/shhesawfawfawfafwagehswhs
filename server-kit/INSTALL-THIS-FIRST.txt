@@ -1,0 +1,38 @@
+ABYSSAL RELICS — PAPER 26.3 SERVER KIT
+
+EASIEST SETUP
+
+WINDOWS
+  1. Install Java 25 (64-bit) if it is not already installed.
+  2. Extract this whole ZIP to a normal folder (not inside Program Files).
+  3. Double-click INSTALL-Windows.bat.
+  4. Read the Minecraft EULA prompt. Type Y only if you agree to it.
+  5. When setup finishes, open the new `server` folder and double-click START-Windows.bat.
+  6. The first launch generates your new Paper world. Wait for "Done", then type `stop` in the server window.
+
+MAC / LINUX
+  1. Install Java 25 (64-bit).
+  2. Extract this whole ZIP to a normal folder.
+  3. Open a terminal in the extracted folder and run:
+       chmod +x install-unix.sh
+       ./install-unix.sh
+  4. Read the Minecraft EULA prompt. Type Y only if you agree to it.
+  5. Then run:
+       cd server && ./start-unix.sh
+  6. The first launch generates your new Paper world. Wait for "Done", then type `stop`.
+
+The installer downloads the latest STABLE Paper 26.3 server JAR directly from PaperMC,
+checks its SHA-256 checksum, installs the Abyssal Relics plugin and the correctly placed
+world datapack, and prepares a basic survival server configuration. You do not have to
+manually create plugin or datapack folders.
+
+IMPORTANT
+- Requires Minecraft Java Edition 26.3 and Java 25. This pack is not for Bedrock Edition
+  or Paper 1.21.x.
+- You must personally accept the Minecraft EULA in the installer before running the server.
+- The first Paper startup creates the actual world; this ZIP is a ready-to-generate server,
+  not a pre-generated terrain save.
+- Back up any existing world before upgrading it to 26.3. Do not point this kit at an
+  existing server folder: it creates a separate `server` folder beside the installer.
+- To connect from the same computer, use `localhost`. Friends on the internet require
+  additional network setup; keep `online-mode=true`.
