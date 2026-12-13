@@ -4,14 +4,14 @@ A survival-first collection of six boss-forged weapons, flashy abilities, and th
 
 ## Quick install — prebuilt world, no commands
 
-Download **[AbyssalRelics-Fabric-26.3-World.zip](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.3.0/AbyssalRelics-Fabric-26.3-World.zip)** and extract it. Follow the included `INSTALL-THIS-FIRST.txt`: copy the `saves/AbyssalRelics` folder into your Fabric profile's `saves` folder, and copy the included mod JAR into that profile's `mods` folder. Install **Fabric API 0.169.0+26.3** in the same profile, then launch Minecraft 26.3 with Fabric Loader 0.20.1+ and choose **Singleplayer → AbyssalRelics**. It opens in Creative mode and gives you the full relic set plus an in-game field guide on your first join. No chat commands are needed.
+Download **[AbyssalRelics-Fabric-26.3-World.zip](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.4.0/AbyssalRelics-Fabric-26.3-World.zip)** and extract it. Follow the included `INSTALL-THIS-FIRST.txt`: copy the `saves/AbyssalRelics` folder into your Fabric profile's `saves` folder, and copy the included mod JAR into that profile's `mods` folder. Install **Fabric API 0.169.0+26.3** in the same profile, then launch Minecraft 26.3 with Fabric Loader 0.20.1+ and choose **Singleplayer → AbyssalRelics**. It opens in Creative mode and gives you the full relic set plus an in-game field guide on your first join. No chat commands are needed.
 
 - Windows default game folder: `%appdata%\\.minecraft`
 - macOS: `~/Library/Application Support/minecraft`
 - Linux: `~/.minecraft`
 - Modpack launchers have a separate game folder for each profile; use that profile's own `saves` and `mods` folders.
 
-If you want the mod for an existing save instead, download the [Fabric mod ZIP](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.3.0/AbyssalRelics-Fabric-26.3.zip). Every player joining a shared Fabric world needs the mod and Fabric API.
+If you want the mod for an existing save instead, download the [Fabric mod ZIP](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.4.0/AbyssalRelics-Fabric-26.3.zip). Every player joining a shared Fabric world needs the mod and Fabric API.
 
 ### Paper server alternative
 
@@ -21,12 +21,12 @@ A separate Paper plugin build and [Paper 26.3 server kit](https://github.com/Wal
 
 | Relic | Ancient core | How to find it | Right-click ability |
 |---|---|---|---|
-| **Stormcaller** | Heart of the Tempest | Ender Dragon | **Tempest Break:** lightning strike on the foe in your sights |
-| **Frostbite** | Glacier's Soul | Wither | **Glacial Prison:** damage and heavily slow nearby enemies |
+| **Stormcaller** | Heart of the Tempest | Ender Dragon | **Tempest Break:** chain lightning arcs through nearby foes |
+| **Frostbite** | Glacier's Soul | Wither | **Glacial Prison:** a freezing nova encases nearby foes in frost |
 | **Emberfall** | Sunforged Ember | Blaze · 2.5% drop chance | **Solar Volley:** sear a distant target with star-flame |
 | **Tidebreaker** | Abyssal Pearl | Elder Guardian | **Riptide Rupture:** send a forward wave that damages and launches foes |
-| **Earthshatter** | Warden's Echo | Warden | **Seismic Verdict:** damage nearby foes and blast them back |
-| **Voidwalker** | Riftbound Eye | Enderman · 1.5% drop chance | **Umbral Step:** teleport a short distance through the void |
+| **Earthshatter** | Warden's Echo | Warden | **Seismic Verdict:** slam foes back and summon rising Graveborn warriors |
+| **Voidwalker** | Riftbound Eye | Enderman · 1.5% drop chance | **Umbral Step:** blink forward in a rift burst |
 
 Each core is a registered Fabric item, so ordinary vanilla items cannot substitute for it. Custom item icons, names, and ability hints are included. Relics have bonus attack damage and cooldowns; abilities run server-side for shared-world multiplayer.
 

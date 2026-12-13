@@ -19,3 +19,6 @@ macOS: ~/Library/Application Support/minecraft
 Linux: ~/.minecraft
 
 For a third-party launcher, use that profile's own game folder. Every player in a shared Fabric world needs the same mod and Fabric API. The world opens in Creative mode; its first-join welcome gives you the full relic set and shows a field guide. The world datapack handles the welcome/loadout, while the Fabric mod registers the custom relic items.
+
+RELIC ABILITIES
+Hold a relic and right-click to use its ability (the Abyssal Archon uses Shift + right-click). Abilities now have custom particle choreography and combat effects: Stormcaller chains lightning, Frostbite creates a freezing nova, Emberfall calls a star-flame volley, Tidebreaker sends a rushing water wave, Voidwalker phases you forward, and Earthshatter summons Graveborn warriors that rise through the earth to fight nearby hostiles. The Abyssal Archon combines an eclipse burst with a larger Graveborn legion. Summons fight for a short time, then dissolve in soul-fire. The relics and six cores also have original pixel-art icons.
