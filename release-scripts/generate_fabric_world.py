@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Generate and gracefully stop a Fabric 26.3 server to produce a real save."""
+from __future__ import annotations
+
+import os
+import select
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT / "fabric-mod"
+WORLD = PROJECT / "world-generation" / "AbyssalRelics"
+
+process = subprocess.Popen(
+    ["./gradlew", "--no-daemon", "runServer"],
+    cwd=PROJECT,
+    stdin=subprocess.PIPE,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.STDOUT,
+    text=True,
+    bufsize=1,
+    start_new_session=True,
+)
+started_at = time.monotonic()
+ready = False
+stop_sent = False
+while process.poll() is None:
+    readable = select.select([process.stdout], [], [], 1)[0] if process.stdout else []
+    if readable:
+        line = process.stdout.readline()
+        if line:
+            print(line, end="", flush=True)
+            if "Done (" in line and not stop_sent:
+                ready = True
+                # Let the server finish its first tick/save setup, then stop cleanly.
+                time.sleep(2)
+                try:
+                    process.stdin.write("stop\n")
+                    process.stdin.flush()
+                    stop_sent = True
+                except (BrokenPipeError, AttributeError):
+                    pass
+    if time.monotonic() - started_at > 300:
+        print("Timed out waiting for Fabric server startup.", file=sys.stderr)
+        break
+
+if process.poll() is None:
+    try:
+        os.killpg(process.pid, signal.SIGINT)
+        process.wait(timeout=45)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGKILL)
+        process.wait()
+
+if process.stdout:
+    remaining = process.stdout.read()
+    if remaining:
+        print(remaining, end="", flush=True)
+
+if not ready:
+    raise SystemExit("Fabric server never reached its ready state; no world was generated.")
+if process.returncode != 0:
+    raise SystemExit(f"Fabric server shutdown/build failed with exit code {process.returncode}.")
+if not (WORLD / "level.dat").is_file() or not (WORLD / "region").is_dir():
+    raise SystemExit("Fabric server exited without producing a complete world save.")
+if not (WORLD / "datapacks" / "abyssal_relics" / "pack.mcmeta").is_file():
+    raise SystemExit("The Abyssal Relics welcome datapack is missing from the generated save.")
+
+print(f"Generated Fabric world save at {WORLD}")

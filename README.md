@@ -1,17 +1,17 @@
 # ✦ Abyssal Relics
 
-A survival-first collection of six boss-forged weapons, flashy abilities, and the all-six **Abyssal Archon** fusion weapon. The current build is a **Fabric mod for Minecraft Java 26.3**, so it runs inside your Fabric single-player world and works with Fabric world-sharing mods. It is not a Paper plugin.
+A survival-first collection of six boss-forged weapons, flashy abilities, and the all-six **Abyssal Archon** fusion weapon. This release includes both a **ready-to-open Fabric survival world** and the Fabric mod that adds the relics. The confirmed target is Minecraft Java 26.3.
 
-## Quick install — Fabric, no commands
+## Quick install — prebuilt world, no commands
 
-Download **[AbyssalRelics-Fabric-26.3.zip](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.3.0/AbyssalRelics-Fabric-26.3.zip)** and extract it. Drop `AbyssalRelics-Fabric-Mod.jar` into your Fabric profile's `mods` folder, then restart Minecraft. Make sure that profile is **Minecraft 26.3**, has **Fabric Loader 0.20.1+**, and includes **Fabric API 0.169.0+26.3**. Every friend joining the shared world needs the same mod and Fabric API. No chat commands or separate world datapack are required.
+Download **[AbyssalRelics-Fabric-26.3-World.zip](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.3.0/AbyssalRelics-Fabric-26.3-World.zip)** and extract it. Follow the included `INSTALL-THIS-FIRST.txt`: copy the `saves/AbyssalRelics` folder into your Fabric profile's `saves` folder, and copy the included mod JAR into that profile's `mods` folder. Install **Fabric API 0.169.0+26.3** in the same profile, then launch Minecraft 26.3 with Fabric Loader 0.20.1+ and choose **Singleplayer → AbyssalRelics**. No chat commands are needed.
 
-- Windows default `mods` folder: `%appdata%\\.minecraft\\mods`
-- macOS: `~/Library/Application Support/minecraft/mods`
-- Linux: `~/.minecraft/mods`
-- Modpack launchers have a separate `mods` folder inside each profile.
+- Windows default game folder: `%appdata%\\.minecraft`
+- macOS: `~/Library/Application Support/minecraft`
+- Linux: `~/.minecraft`
+- Modpack launchers have a separate game folder for each profile; use that profile's own `saves` and `mods` folders.
 
-The mod adds recipes, custom icons, boss-core drops, cooldown abilities, and creative tabs. Your own world save stays on your computer; install the mod into that world rather than replacing the save.
+If you want the mod for an existing save instead, download the [Fabric mod ZIP](https://github.com/Waldas1981/shhesawfawfawfafwagehswhs/releases/download/v1.3.0/AbyssalRelics-Fabric-26.3.zip). Every player joining a shared Fabric world needs the mod and Fabric API.
 
 ### Paper server alternative
 

@@ -1,12 +1,12 @@
 # Abyssal Relics — Fabric 26.3
 
-A client-and-server Fabric mod for Minecraft Java 26.3. It works in single-player (including a world opened to friends by your multiplayer-sharing mod) and on dedicated Fabric servers. Every player who joins needs Fabric Loader, Fabric API, and this mod installed. No commands are needed.
+A client-and-server Fabric mod for Minecraft Java 26.3. This release also provides a generated survival world save in the **AbyssalRelics-Fabric-26.3-World.zip** asset. It works in single-player (including a world opened to friends by your multiplayer-sharing mod) and on dedicated Fabric servers. Every player who joins needs Fabric Loader, Fabric API, and this mod installed. No commands are needed.
 
 ## Easy install
 
 1. Make sure the Minecraft Launcher profile says **Fabric Loader**, game version **26.3**.
 2. Download the matching **Fabric API 26.3** file if your modpack does not already include Fabric API.
-3. Download `AbyssalRelics-Fabric-26.3.jar` and drop it into that profile's `mods` folder. Do not unzip the JAR.
+3. Download `AbyssalRelics-Fabric-Mod.jar` (included in the Fabric ZIP) and drop it into that profile's `mods` folder. Do not unzip the JAR.
 4. Restart the game. Repeat steps 2–3 for every friend who joins your shared world.
 5. Find relic recipes in the recipe book as you collect their ingredients. Bosses drop the ancient cores. No cheats or commands are required.
 

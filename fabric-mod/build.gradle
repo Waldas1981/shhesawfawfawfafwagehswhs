@@ -26,6 +26,16 @@ loom {
             sourceSet sourceSets.main
         }
     }
+    runs {
+        server {
+            server()
+            runDir = "world-generation"
+        }
+    }
+}
+
+tasks.named("runServer", JavaExec) {
+    standardInput = System.in
 }
 
 processResources {

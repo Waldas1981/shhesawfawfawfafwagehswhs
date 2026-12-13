@@ -37,6 +37,26 @@ jobs:
       - name: Build Fabric 26.3 mod
         working-directory: fabric-mod
         run: ./gradlew --no-daemon build
+      - name: Generate ready-to-open Fabric survival world
+        shell: bash
+        run: |
+          mkdir -p fabric-mod/world-generation/AbyssalRelics/datapacks
+          printf 'eula=true\n' > fabric-mod/world-generation/eula.txt
+          cat > fabric-mod/world-generation/server.properties <<'PROPERTIES'
+          level-name=AbyssalRelics
+          level-seed=2603260301
+          level-type=minecraft:normal
+          gamemode=survival
+          difficulty=normal
+          max-players=1
+          online-mode=false
+          enable-command-block=false
+          spawn-protection=0
+          view-distance=8
+          simulation-distance=6
+          PROPERTIES
+          cp -R world/datapacks/abyssal_relics fabric-mod/world-generation/AbyssalRelics/datapacks/
+          python3 release-scripts/generate_fabric_world.py
       - name: Package installable world files
         run: python3 release-scripts/package_release.py
       - name: Upload packaged files for CI/manual validation
@@ -46,6 +66,7 @@ jobs:
           name: AbyssalRelics-installable-bundles
           path: |
             dist/AbyssalRelics-Fabric-26.3.zip
+            dist/AbyssalRelics-Fabric-26.3-World.zip
             dist/AbyssalRelics-Fabric-Mod.jar
             dist/AbyssalRelics-Paper-26.3-Server-Kit.zip
             dist/AbyssalRelics.jar
@@ -59,14 +80,14 @@ jobs:
           TAG_NAME: ${{ inputs.release_tag || github.ref_name }}
         run: |
           if ! gh release view "$TAG_NAME" >/dev/null 2>&1; then
-            gh release create "$TAG_NAME" --verify-tag --title "Abyssal Relics $TAG_NAME" --notes "Abyssal Relics now includes a Fabric 26.3 mod for single-player and shared Fabric worlds, plus a separate Paper plugin/server kit. The Fabric ZIP includes a no-command install guide; everyone joining a shared world needs the mod and matching Fabric API."
+            gh release create "$TAG_NAME" --verify-tag --title "Abyssal Relics $TAG_NAME" --notes "Abyssal Relics includes a ready-to-open Fabric 26.3 survival world, a separate Fabric mod ZIP/JAR, and a Paper plugin/server kit. The world ZIP includes a no-command install guide; Fabric API is required, and every player joining a shared world needs the mod and API."
           fi
       - name: Attach plugin and world bundle to this release
         if: github.event_name == 'push' || inputs.publish_release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ inputs.release_tag || github.ref_name }}
-        run: gh release upload "$TAG_NAME" dist/AbyssalRelics-Fabric-26.3.zip dist/AbyssalRelics-Fabric-Mod.jar dist/AbyssalRelics-Paper-26.3-Server-Kit.zip dist/AbyssalRelics.jar dist/AbyssalRelics-World-Datapack.zip dist/AbyssalRelics-Complete-Bundle.zip --clobber
+        run: gh release upload "$TAG_NAME" dist/AbyssalRelics-Fabric-26.3.zip dist/AbyssalRelics-Fabric-26.3-World.zip dist/AbyssalRelics-Fabric-Mod.jar dist/AbyssalRelics-Paper-26.3-Server-Kit.zip dist/AbyssalRelics.jar dist/AbyssalRelics-World-Datapack.zip dist/AbyssalRelics-Complete-Bundle.zip --clobber
       - name: Publish release after assets are attached
         if: github.event_name == 'push' || inputs.publish_release
         env:
