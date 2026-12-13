@@ -7,18 +7,10 @@
     " M "
   ],
   "key": {
-    "E": {
-      "item": "minecraft:echo_shard"
-    },
-    "D": {
-      "item": "minecraft:diamond"
-    },
-    "C": {
-      "item": "abyssal_relics:earth_core"
-    },
-    "M": {
-      "item": "minecraft:mace"
-    }
+    "E": "minecraft:echo_shard",
+    "D": "minecraft:diamond",
+    "C": "abyssal_relics:earth_core",
+    "M": "minecraft:mace"
   },
   "result": {
     "id": "abyssal_relics:earthshatter",

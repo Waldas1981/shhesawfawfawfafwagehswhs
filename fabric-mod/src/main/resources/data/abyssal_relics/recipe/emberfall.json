@@ -7,21 +7,11 @@
     " S "
   ],
   "key": {
-    "B": {
-      "item": "minecraft:blaze_rod"
-    },
-    "M": {
-      "item": "minecraft:magma_cream"
-    },
-    "A": {
-      "item": "minecraft:bow"
-    },
-    "C": {
-      "item": "abyssal_relics:ember_core"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "B": "minecraft:blaze_rod",
+    "M": "minecraft:magma_cream",
+    "A": "minecraft:bow",
+    "C": "abyssal_relics:ember_core",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "abyssal_relics:emberfall",

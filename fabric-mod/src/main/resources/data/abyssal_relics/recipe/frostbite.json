@@ -7,18 +7,10 @@
     " I "
   ],
   "key": {
-    "P": {
-      "item": "minecraft:packed_ice"
-    },
-    "A": {
-      "item": "minecraft:netherite_axe"
-    },
-    "C": {
-      "item": "abyssal_relics:frost_core"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    }
+    "P": "minecraft:packed_ice",
+    "A": "minecraft:netherite_axe",
+    "C": "abyssal_relics:frost_core",
+    "I": "minecraft:iron_ingot"
   },
   "result": {
     "id": "abyssal_relics:frostbite",

@@ -7,18 +7,10 @@
     " N "
   ],
   "key": {
-    "P": {
-      "item": "minecraft:prismarine_shard"
-    },
-    "T": {
-      "item": "minecraft:trident"
-    },
-    "C": {
-      "item": "abyssal_relics:tide_core"
-    },
-    "N": {
-      "item": "minecraft:nautilus_shell"
-    }
+    "P": "minecraft:prismarine_shard",
+    "T": "minecraft:trident",
+    "C": "abyssal_relics:tide_core",
+    "N": "minecraft:nautilus_shell"
   },
   "result": {
     "id": "abyssal_relics:tidebreaker",
