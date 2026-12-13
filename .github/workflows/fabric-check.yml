@@ -32,7 +32,7 @@ jobs:
           result=$?
           cat fabric-build.log
           if [ "$result" -ne 0 ]; then
-            details=$(tail -n 45 fabric-build.log | tr '\\n' ' ')
+            details=$(grep -E '(^FAILURE:|^\* What went wrong:|^\* Exception is:|^Execution failed|^Could not |^> |error:|Caused by:|No matching variant)' fabric-build.log | tail -n 30 | tr '\\n' ' ')
             echo "::error title=Fabric Gradle build failed::$details"
             exit "$result"
           fi
