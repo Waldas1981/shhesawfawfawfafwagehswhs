@@ -330,8 +330,9 @@ public final class AbyssalRelicsFabric implements ModInitializer {
             if (Math.abs(surface.getY() - player.blockPosition().getY()) > 4) {
                 surface = player.blockPosition();
             }
-            Zombie graveborn = EntityType.ZOMBIE.create(level, EntitySpawnReason.TRIGGERED);
-            if (graveborn == null) continue;
+            Entity created = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("zombie"))
+                .create(level, EntitySpawnReason.TRIGGERED);
+            if (!(created instanceof Zombie graveborn)) continue;
             graveborn.setPos(x, surface.getY() - .8, z);
             graveborn.setCustomName(Component.literal("Graveborn"));
             graveborn.setCustomNameVisible(true);
