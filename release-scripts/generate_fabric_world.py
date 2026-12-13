@@ -2,12 +2,14 @@
 """Generate and gracefully stop a Fabric 26.3 server to produce a real save."""
 from __future__ import annotations
 
+import base64
 import os
 import select
 import signal
 import subprocess
 import sys
 import time
+from collections import deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,11 +29,13 @@ process = subprocess.Popen(
 started_at = time.monotonic()
 ready = False
 stop_sent = False
+recent_lines: deque[str] = deque(maxlen=60)
 while process.poll() is None:
     readable = select.select([process.stdout], [], [], 1)[0] if process.stdout else []
     if readable:
         line = process.stdout.readline()
         if line:
+            recent_lines.append(line)
             print(line, end="", flush=True)
             if "Done (" in line and not stop_sent:
                 ready = True
@@ -58,11 +62,15 @@ if process.poll() is None:
 if process.stdout:
     remaining = process.stdout.read()
     if remaining:
+        recent_lines.extend(remaining.splitlines(keepends=True))
         print(remaining, end="", flush=True)
 
-if not ready:
-    raise SystemExit("Fabric server never reached its ready state; no world was generated.")
-if process.returncode != 0:
+if not ready or process.returncode != 0:
+    encoded = base64.b64encode("".join(recent_lines).encode()).decode()
+    for offset in range(0, len(encoded), 2400):
+        print(f"::error title=Fabric world-generation log (base64)::LOG64:{encoded[offset:offset + 2400]}")
+    if not ready:
+        raise SystemExit("Fabric server never reached its ready state; no world was generated.")
     raise SystemExit(f"Fabric server shutdown/build failed with exit code {process.returncode}.")
 if not (WORLD / "level.dat").is_file() or not (WORLD / "region").is_dir():
     raise SystemExit("Fabric server exited without producing a complete world save.")
