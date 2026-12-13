@@ -27,7 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -350,7 +350,8 @@ public final class AbyssalRelicsFabric implements ModInitializer {
                 level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, surface.getY() - .2, z, 6, .2, .1, .2, .01);
             }
             Mob target = level.getEntitiesOfClass(Monster.class,
-                graveborn.getBoundingBox().inflate(12), candidate -> candidate != player && candidate != graveborn)
+                graveborn.getBoundingBox().inflate(12), candidate -> candidate != graveborn
+                    && !candidate.isAlliedTo(graveborn))
                 .stream().min((left, right) -> Double.compare(left.distanceToSqr(graveborn), right.distanceToSqr(graveborn)))
                 .orElse(null);
             if (target != null) graveborn.setTarget(target);
