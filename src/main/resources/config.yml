@@ -1,0 +1,18 @@
+# Ability cooldowns are in seconds. Tune these to suit your server.
+cooldowns:
+  stormcaller: 8
+  frostbite: 10
+  emberfall: 4
+  tidebreaker: 9
+  earthshatter: 12
+  voidwalker: 8
+  abyssal_archon: 24
+
+# Rare mob drops used to forge the six relics.
+drops:
+  blaze_core_chance: 0.025
+  enderman_core_chance: 0.015
+
+# Players receive a short hint when an ability is ready.
+messages:
+  ability_ready: true

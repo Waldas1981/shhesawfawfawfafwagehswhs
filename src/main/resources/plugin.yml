@@ -1,0 +1,16 @@
+name: AbyssalRelics
+version: 1.0.0
+main: dev.abyssal.relics.AbyssalRelicsPlugin
+api-version: '1.21'
+author: Arena
+website: https://github.com/Waldas1981/shhesawfawfawfafwagehswhs
+description: Hunt six ancient relics, master their abilities, and forge the Abyssal Archon.
+commands:
+  relics:
+    description: View relics or give weapons for testing.
+    usage: /relics [help|give <player> <weapon|all>]
+    aliases: [abyssal]
+permissions:
+  abyssalrelics.admin:
+    description: Give relic weapons and cores.
+    default: op
