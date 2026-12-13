@@ -4,7 +4,7 @@ A polished, survival-first **Paper 1.21.4** weapons expansion: hunt ancient boss
 
 ## Quick start
 
-**Requirements:** Minecraft Java server 1.21.4, Paper, Java 21.
+**Requirements:** Minecraft Java server 26.3, Paper, Java 25. This release is specifically built for the 26.3 API; it will not load on 1.21.x servers.
 
 1. Build the plugin with `mvn clean package` (or download `AbyssalRelics.jar` from Releases).
 2. Copy `target/AbyssalRelics.jar` into your server's `plugins/` folder.
@@ -12,7 +12,7 @@ A polished, survival-first **Paper 1.21.4** weapons expansion: hunt ancient boss
 4. Start or restart the server. Check `/plugins`, then run `/reload` only if you installed the datapack while the server was already running; a restart is recommended.
 5. Use `/relics` in game for the field guide. Operators can test with `/relics give <player> all`.
 
-The repository contains the **world datapack**, not a pre-generated save: Minecraft generates the actual terrain for your server and seed. The datapack works in an existing world or a fresh one. See [`world/README.md`](world/README.md).
+The repository contains the **world datapack**, not a pre-generated save: Minecraft generates the actual terrain for your server and seed. The datapack targets Minecraft 26.3 only. Back up an existing world before upgrading: opening a world in 26.3 converts it, and it cannot safely be reopened in an older release. See [`world/README.md`](world/README.md).
 
 ## The six relics
 
@@ -79,7 +79,9 @@ The output is `target/AbyssalRelics.jar`. The release workflow compiles the plug
 
 ## Compatibility and notes
 
-- Paper 1.21.4 / Java 21. No extra plugin dependencies or resource pack required.
+- Paper 26.3 / Java 25. The plugin uses the Paper 26.3 API and declares `api-version: '26.3'`; it will not load on older server versions.
+- The included datapack declares Minecraft 26.3 data-pack format 121.0.
+- No extra plugin dependencies or resource pack required.
 - Boss cores are awarded on death; a player kill is not required.
 - Abilities affect nearby living entities, including other players—use suitable PvP and mob-griefing settings for your server.
 - The datapack runs a tiny welcome check once per player; it does not alter terrain, loot tables, or vanilla progression.
