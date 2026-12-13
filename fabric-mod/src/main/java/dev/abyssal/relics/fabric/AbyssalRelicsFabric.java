@@ -301,9 +301,9 @@ final class RelicWeaponItem extends Item {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
         if (ability == RelicAbility.ARCHON && !player.isShiftKeyDown()) return InteractionResult.SUCCESS;
-        Identifier itemId = BuiltInRegistries.ITEM.getKey(this);
-        if (player.getCooldowns().isOnCooldown(itemId)) return InteractionResult.CONSUME;
-        player.getCooldowns().addCooldown(itemId, cooldownSeconds * 20);
+        net.minecraft.world.item.ItemStack stack = player.getItemInHand(hand);
+        if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.CONSUME;
+        player.getCooldowns().addCooldown(stack, cooldownSeconds * 20);
         AbyssalRelicsFabric.cast(player, serverLevel, ability, damage);
         return InteractionResult.SUCCESS;
     }
